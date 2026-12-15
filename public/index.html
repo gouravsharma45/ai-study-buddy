@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Study Buddy helps students chat, summarize notes, generate quizzes and prepare for interviews with Generative AI.">
+  <title>StudyBuddy AI — Learn smarter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-icon">✳</span><span>studybuddy<span class="brand-ai">AI</span><small>YOUR PERSONAL LEARNING SPACE</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <button class="nav-item active" data-mode="chat"><span>✧</span> AI Chat</button>
+    <button class="nav-item" data-mode="summarize"><span>▤</span> Notes Summarizer</button>
+    <button class="nav-item" data-mode="quiz"><span>☷</span> Quiz Generator</button>
+    <button class="nav-item" data-mode="interview"><span>◇</span> Interview Prep</button>
+    <button class="nav-item" data-mode="explain"><span>⌘</span> Explain a Concept</button>
+    <div class="sidebar-note"><div class="note-icon">✦</div><strong>Learn at your pace</strong><p>Turn questions into understanding with your AI study partner.</p></div>
+    <div class="profile"><div class="avatar">S</div><div><strong>Student Workspace</strong><small>Personal study space</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><div class="breadcrumb">STUDY SPACE <span>/</span> GENERATIVE AI</div><h1 id="heading">AI Chat</h1></div><div class="top-right"><span class="online-dot"></span><span>AI assistant</span><button class="clear-btn" id="clear-chat">＋ New chat</button></div></header>
+    <section class="content">
+      <div class="welcome" id="welcome">
+        <div class="sparkle">✳</div>
+        <div class="welcome-tag">YOUR AI LEARNING COMPANION</div>
+        <h2>What would you like to<br><span>learn today?</span></h2>
+        <p>Ask questions, simplify complex topics, or turn your notes into study material.</p>
+        <div class="suggestions" id="suggestions">
+          <button class="suggestion" data-prompt="Explain SQL joins with simple examples."><span>⌘</span><b>Explain SQL joins</b><small>Understand a tricky concept</small></button>
+          <button class="suggestion" data-prompt="Create 5 multiple-choice questions about object-oriented programming in C++."><span>☷</span><b>Practice C++ OOP</b><small>Test your knowledge</small></button>
+          <button class="suggestion" data-prompt="Give me 10 beginner-to-intermediate data analyst interview questions with answers."><span>◇</span><b>Prepare for interviews</b><small>Build confidence</small></button>
+        </div>
+      </div>
+
+      <div class="chat-area" id="chat-area" aria-live="polite"></div>
+
+      <div class="composer-wrap">
+        <div class="mode-hint" id="mode-hint">✦ Ask anything — your AI tutor is ready.</div>
+        <form class="composer" id="prompt-form">
+          <textarea id="prompt" rows="1" maxlength="12000" placeholder="Message StudyBuddy AI..." required></textarea>
+          <div class="composer-bottom"><span>AI can make mistakes. Verify important information.</span><button class="send-btn" id="send-btn" type="submit">Send <span>↑</span></button></div>
+        </form>
+        <div class="footer-note">Powered by Gemini · Built for curious minds</div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
